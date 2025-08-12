@@ -2,6 +2,7 @@ import streamlit as st
 import mysql.connector
 from db_config import config
 import pandas as pd
+import matplotlib.pyplot as plt
 
 def get_connection():
     return mysql.connector.connect(**config)
@@ -128,7 +129,14 @@ df6 = run_query("""
     GROUP BY placement_status
 """)
 st.subheader("6️⃣ Placement Status Count")
-st.bar_chart(df6.set_index("placement_status"))
+labels = df6["placement_status"]
+sizes = df6["total"]
+
+fig, ax = plt.subplots()
+ax.pie(sizes, labels=labels, autopct="%1.1f%%", startangle=90)
+ax.axis("equal")  # Equal aspect ratio ensures that pie is drawn as a circle.
+
+st.pyplot(fig)
 
 # 7. Avg problems solved per batch
 df7 = run_query("""
